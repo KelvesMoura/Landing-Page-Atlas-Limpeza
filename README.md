@@ -1,7 +1,6 @@
 # Atlas Limpeza e Conservação
 
-Landing page da Atlas, replicada do projeto Lovable "Atlas Limpeza"
-(`86fec1c6-3922-489f-88c9-3136ba62f895`, publicado em https://atlas-limpeza.lovable.app).
+Landing page da Atlas
 
 ## Stack
 
