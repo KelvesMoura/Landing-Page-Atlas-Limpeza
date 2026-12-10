@@ -1,0 +1,31 @@
+services:
+  # Desenvolvimento com hot reload:  docker compose up
+  atlas-dev:
+    build:
+      context: .
+      target: dev
+    container_name: atlas-dev
+    ports:
+      - "8080:8080"
+    volumes:
+      - .:/app
+      # node_modules fica dentro do container (binários Linux), não no seu disco
+      - atlas_node_modules:/app/node_modules
+    environment:
+      # Ligue (true) se o projeto estiver em /mnt/c/... ; em ~/ dentro do WSL não precisa
+      - VITE_USE_POLLING=false
+    restart: unless-stopped
+
+  # Produção (build Node):  docker compose --profile prod up --build atlas-prod
+  atlas-prod:
+    build:
+      context: .
+      target: prod
+    container_name: atlas-prod
+    profiles: ["prod"]
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+volumes:
+  atlas_node_modules:

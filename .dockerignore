@@ -1,0 +1,13 @@
+node_modules
+.output
+.nitro
+.tanstack
+.wrangler
+dist
+dist-ssr
+.git
+.env
+*.log
+Dockerfile
+docker-compose.yml
+.dockerignore
