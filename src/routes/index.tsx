@@ -42,6 +42,11 @@ import banheiroDepois from "@/assets/fotos/banheiro-depois.webp";
 import caixaAntes from "@/assets/fotos/caixa-dagua-antes.webp";
 import caixaDepois from "@/assets/fotos/caixa-dagua-depois.webp";
 import telhadoDepois from "@/assets/fotos/telhado-depois.webp";
+import logoAuriz from "@/assets/customers/logo_auriz-foods.webp";
+import logoMarRio from "@/assets/customers/logo_mar-rio-pescados.webp";
+import logoAtacadao from "@/assets/customers/logo_atacadao.webp";
+import logoLotus from "@/assets/customers/logo_lotus-restaurante.webp";
+import logoDamha from "@/assets/customers/logo_condominio-damha.webp";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -67,6 +72,13 @@ export const Route = createFileRoute("/")({
   }),
   component: Index,
 });
+const customers = [
+  { name: "Auriz Foods", logo: logoAuriz },
+  { name: "Mar & Rio Pescados", logo: logoMarRio },
+  { name: "Atacadão", logo: logoAtacadao },
+  { name: "Lotus Restaurante", logo: logoLotus },
+  { name: "Condomínio Damha", logo: logoDamha },
+];
 const navigation = [
   ["Início", "inicio"],
   ["Serviços", "servicos"],
@@ -509,18 +521,18 @@ function Index() {
                 especializadas em limpeza e conservação.
               </p>
             </div>
-            <div className="client-names">
-              <span>Auris Food</span>
-              <span>
-                Mar & Rio
-                <br /> Pescados
-              </span>
-              <span>Atacadão</span>
-              <span>Lotus Restaurante</span>
-              <span>
-                Condomínio
-                <br /> Dahma
-              </span>
+            {/* Faixa contínua: a lista é repetida 2x e anima até -50%, então o fim emenda no começo. */}
+            <div className="client-marquee" aria-label="Clientes atendidos">
+              <ul className="client-track">
+                {[...customers, ...customers].map((customer, index) => {
+                  const copy = index >= customers.length;
+                  return (
+                    <li key={`${customer.name}-${index}`} aria-hidden={copy || undefined}>
+                      <img src={customer.logo} alt={copy ? "" : customer.name} loading="lazy" />
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
           </div>
         </section>
@@ -700,7 +712,17 @@ function Index() {
           </div>
           <div className="footer-bottom">
             <span>© 2026 Atlas Limpeza e Conservação. Todos os direitos reservados.</span>
-            <span>Cuidado que transforma. Qualidade que permanece.</span>
+            <p>
+              Feito por{" "}
+              <a
+                className="footer_link"
+                href="https://kelvesmoura.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                M2K Soluções
+              </a>
+            </p>
           </div>
         </div>
       </footer>
