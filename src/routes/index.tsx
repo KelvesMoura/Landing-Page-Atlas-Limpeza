@@ -14,7 +14,7 @@ import {
   Check,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { atlas, whatsappUrl } from "@/lib/atlas";
+import { atlas, mapsDirectionsUrl, whatsappUrl } from "@/lib/atlas";
 import logo from "@/assets/logo.webp";
 import interior from "@/assets/fotos/interior-atlas.webp";
 import entradaAntes from "@/assets/fotos/entrada-antes.webp";
@@ -603,6 +603,22 @@ function Index() {
               <div>
                 <strong>São José do Rio Preto</strong>
                 <p>São Paulo · Atendimento em até {atlas.coverageKm} km</p>
+                <a
+                  className="location-address"
+                  href={mapsDirectionsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Ver rota até a Atlas no Google Maps"
+                >
+                  <span>
+                    {atlas.address.street}
+                    <br />
+                    {atlas.address.city}
+                  </span>
+                  <span className="location-route">
+                    Como chegar <ArrowUpRight size={14} />
+                  </span>
+                </a>
               </div>
             </div>
           </div>
