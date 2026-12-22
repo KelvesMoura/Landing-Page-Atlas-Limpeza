@@ -1,5 +1,5 @@
 export const atlas = {
-  whatsapp: '5517981632715',
+  whatsapp: '5517996284074',
   coverageKm: 100,
   noticeDays: 3,
   directEmployees: 3,

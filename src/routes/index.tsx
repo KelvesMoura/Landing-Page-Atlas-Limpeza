@@ -666,7 +666,7 @@ function Index() {
                 <MessageCircle size={16} /> Solicitar orçamento pelo WhatsApp
               </Quote>
               <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
-                +55 17 98163-2715
+                +55 17 99628-4074
               </a>
             </div>
           </div>
@@ -718,7 +718,7 @@ function Index() {
               <h3>Fale com a Atlas</h3>
               <div className="footer-links">
                 <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
-                  +55 17 98163-2715
+                  +55 17 99628-4074
                 </a>
                 <span>São José do Rio Preto · SP</span>
                 <span>Atendimento em até {atlas.coverageKm} km</span>
